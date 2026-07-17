@@ -1,0 +1,42 @@
+{
+    "sourceFile": ".gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 6,
+            "patches": [
+                {
+                    "date": 1784190144063,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1784253271513,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,21 +1,27 @@\n-# Rust\n+# Rust build output\n target/\n-Cargo.lock\n \n-# macOS / editor\n-.DS_Store\n-*.swp\n+# Python cache / environments\n+__pycache__/\n+*.pyc\n+.venv/\n+venv/\n \n-# VS Code history\n+# Editor\n .history/\n+.vscode/\n+.idea/\n+*.swp\n+.DS_Store\n+Thumbs.db\n \n # Logs\n *.log\n log/\n logs/\n \n-# Generic generated folders\n+# zk-torch generated folders\n inputsEnc/\n modelsEnc/\n outputsEnc/\n proofs/\n@@ -23,13 +29,45 @@\n models/\n acc_proofs/\n final_proofs/\n \n-# ResNet18 generated folders\n+# Dataset/model-prefixed generated folders\n+*_inputsEnc/\n+*_modelsEnc/\n+*_outputsEnc/\n+*_proofs/\n+*_setups/\n+*_models/\n+*_acc_proofs/\n\\ No newline at end of file\n+*_final_proofs/\n+\n+# Known ResNet18 outputs\n resnet18_inputsEnc/\n resnet18_models/\n resnet18_modelsEnc/\n resnet18_outputsEnc/\n resnet18_proofs/\n resnet18_setups/\n resnet18_acc_proofs/\n-resnet18_final_proofs/\n+resnet18_final_proofs/\n+\n+# Layer/setup/witness artifacts\n+layer_setup/\n+shared_witness/\n+shared-witness/\n+outputs/\n+output/\n+artifacts/\n+\n+# Generated challenge files\n+challenge\n+challenge_*\n+challenges/\n+\n+# Large cryptographic artifacts\n+*.ptau\n+*.proof\n+*.setup\n+\n+# Temporary files\n+*.tmp\n+*.temp\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1784253388894,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -48,8 +48,9 @@\n resnet18_proofs/\n resnet18_setups/\n resnet18_acc_proofs/\n resnet18_final_proofs/\n+resnet18_*\n \n # Layer/setup/witness artifacts\n layer_setup/\n shared_witness/\n"
+                },
+                {
+                    "date": 1784253670120,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n # Rust build output\n-target/\n+target*/\n \n # Python cache / environments\n __pycache__/\n *.pyc\n"
+                },
+                {
+                    "date": 1784253677905,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,7 @@\n # Rust build output\n-target*/\n+target/\n+target-*/\n \n # Python cache / environments\n __pycache__/\n *.pyc\n"
+                },
+                {
+                    "date": 1784253698033,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -49,9 +49,8 @@\n resnet18_proofs/\n resnet18_setups/\n resnet18_acc_proofs/\n resnet18_final_proofs/\n-resnet18_*\n \n # Layer/setup/witness artifacts\n layer_setup/\n shared_witness/\n"
+                },
+                {
+                    "date": 1784254558772,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -41,16 +41,16 @@\n *_acc_proofs/\n *_final_proofs/\n \n # Known ResNet18 outputs\n-resnet18_inputsEnc/\n-resnet18_models/\n-resnet18_modelsEnc/\n-resnet18_outputsEnc/\n-resnet18_proofs/\n-resnet18_setups/\n-resnet18_acc_proofs/\n-resnet18_final_proofs/\n+resnet18_inputsEnc\n+resnet18_models\n+resnet18_modelsEnc\n+resnet18_outputsEnc\n+resnet18_proofs\n+resnet18_setups\n+resnet18_acc_proofs\n+resnet18_final_proofs\n \n # Layer/setup/witness artifacts\n layer_setup/\n shared_witness/\n"
+                }
+            ],
+            "date": 1784190144063,
+            "name": "Commit-0",
+            "content": "# Rust\ntarget/\nCargo.lock\n\n# macOS / editor\n.DS_Store\n*.swp\n\n# VS Code history\n.history/\n\n# Logs\n*.log\nlog/\nlogs/\n\n# Generic generated folders\ninputsEnc/\nmodelsEnc/\noutputsEnc/\nproofs/\nsetups/\nmodels/\nacc_proofs/\nfinal_proofs/\n\n# ResNet18 generated folders\nresnet18_inputsEnc/\nresnet18_models/\nresnet18_modelsEnc/\nresnet18_outputsEnc/\nresnet18_proofs/\nresnet18_setups/\nresnet18_acc_proofs/\nresnet18_final_proofs/"
+        }
+    ]
+}

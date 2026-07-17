@@ -1,0 +1,74 @@
+{
+    "sourceFile": "Mira說明.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 14,
+            "patches": [
+                {
+                    "date": 1780470731506,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1780470740623,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,1 +1,2 @@\n # Mira 目的\r\n+檢查 ZKTorch 裡的 Mira accumulation 是怎麼把 CQ2、ReLU、ChangeSF、Add、CQLin 這些 BasicBlock proof 一層一層折疊起來，並確認 verifier 能不能重建同樣的 folding 關係。\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1780472251005,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,2 +1,7 @@\n # Mira 目的\r\n-檢查 ZKTorch 裡的 Mira accumulation 是怎麼把 CQ2、ReLU、ChangeSF、Add、CQLin 這些 BasicBlock proof 一層一層折疊起來，並確認 verifier 能不能重建同樣的 folding 關係。\n\\ No newline at end of file\n+檢查 ZKTorch 裡的 Mira accumulation 是怎麼把 CQ2、ReLU、ChangeSF、Add、CQLin 這些 BasicBlock proof 一層一層折疊起來，並確認 verifier 能不能重建同樣的 folding 關係。\r\n+\r\n+# 怎麼 flod\r\n+\r\n+\r\n+\r\n"
+                },
+                {
+                    "date": 1780472270328,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n # Mira 目的\r\n 檢查 ZKTorch 裡的 Mira accumulation 是怎麼把 CQ2、ReLU、ChangeSF、Add、CQLin 這些 BasicBlock proof 一層一層折疊起來，並確認 verifier 能不能重建同樣的 folding 關係。\r\n \r\n # 怎麼 flod\r\n+如果這個 block 是 RepeaterBasicBlock\r\n \r\n \r\n-\r\n"
+                },
+                {
+                    "date": 1780472288161,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,10 @@\n # Mira 目的\r\n 檢查 ZKTorch 裡的 Mira accumulation 是怎麼把 CQ2、ReLU、ChangeSF、Add、CQLin 這些 BasicBlock proof 一層一層折疊起來，並確認 verifier 能不能重建同樣的 folding 關係。\r\n \r\n # 怎麼 flod\r\n-如果這個 block 是 RepeaterBasicBlock\r\n+如果這個 block 是 RepeaterBasicBlock，而且它包住的 inner block 是 accumulable basic block，那它會先在 Repeater 裡面做一層局部 accumulation。  \r\n+例如：\r\n+```\r\n \r\n+```\r\n \r\n"
+                },
+                {
+                    "date": 1780472300080,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,7 +4,9 @@\n # 怎麼 flod\r\n 如果這個 block 是 RepeaterBasicBlock，而且它包住的 inner block 是 accumulable basic block，那它會先在 Repeater 裡面做一層局部 accumulation。  \r\n 例如：\r\n ```\r\n-\r\n+RepeaterBasicBlock\r\n+  inner_basic_block = CQ2BasicBlock\r\n+  repeater_N = 4\r\n ```\r\n \r\n"
+                },
+                {
+                    "date": 1780472309219,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,10 +3,17 @@\n \r\n # 怎麼 flod\r\n 如果這個 block 是 RepeaterBasicBlock，而且它包住的 inner block 是 accumulable basic block，那它會先在 Repeater 裡面做一層局部 accumulation。  \r\n 例如：\r\n-```\r\n+``\r\n RepeaterBasicBlock\r\n   inner_basic_block = CQ2BasicBlock\r\n   repeater_N = 4\r\n-```\r\n+``\r\n+概念上就是：\r\n \r\n+CQ2 proof 0\r\n+CQ2 proof 1\r\n+CQ2 proof 2\r\n+CQ2 proof 3\r\n+    ↓\r\n+Repeater 內部先 fold 成一個 accumulator\r\n"
+                },
+                {
+                    "date": 1780472314266,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,17 +3,18 @@\n \r\n # 怎麼 flod\r\n 如果這個 block 是 RepeaterBasicBlock，而且它包住的 inner block 是 accumulable basic block，那它會先在 Repeater 裡面做一層局部 accumulation。  \r\n 例如：\r\n-``\r\n+```\r\n RepeaterBasicBlock\r\n   inner_basic_block = CQ2BasicBlock\r\n   repeater_N = 4\r\n-``\r\n+```\r\n 概念上就是：\r\n-\r\n+```\r\n CQ2 proof 0\r\n CQ2 proof 1\r\n CQ2 proof 2\r\n CQ2 proof 3\r\n     ↓\r\n Repeater 內部先 fold 成一個 accumulator\r\n+```\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1780472321052,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,5 +16,6 @@\n CQ2 proof 2\r\n CQ2 proof 3\r\n     ↓\r\n Repeater 內部先 fold 成一個 accumulator\r\n-```\n\\ No newline at end of file\n+```\r\n+\r\n"
+                },
+                {
+                    "date": 1780472351229,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,5 +17,18 @@\n CQ2 proof 3\r\n     ↓\r\n Repeater 內部先 fold 成一個 accumulator\r\n ```\r\n+如果 repeater_N = 1，就只有：\r\n+```\r\n+CQ2 proof 0\r\n+```\r\n+但 code 還是走同一套 tree reduction 流程，所以它會補 dummy，變成：\r\n+```\r\n+CQ2 proof 0 + dummy\r\n+    ↓\r\n+fold 成 parent accumulator\r\n+```\r\n \r\n+\r\n+\r\n+\r\n"
+                },
+                {
+                    "date": 1780556882470,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,7 +28,7 @@\n     ↓\r\n fold 成 parent accumulator\r\n ```\r\n \r\n+# \r\n \r\n \r\n-\r\n"
+                },
+                {
+                    "date": 1780556911124,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,7 +28,24 @@\n     ↓\r\n fold 成 parent accumulator\r\n ```\r\n \r\n-# \r\n+# Mira 相關設計位置\r\n+src/util/fold.rs：Mira/accumulator 的共用抽象，包含 AccHolder、AccProofLayout、mira_prove、mira_verify\r\n+src/onnx.rs：決定哪些 BasicBlock 可以 fold，建立 foldable_bb_map\r\n+src/graph.rs：Graph prove/verify 時實際串起 accumulator、acc_prove、acc_verify、acc_decide\r\n+src/basic_block/cq.rs：CQ/CQ2 共用的 Mira 方程式，包含 CQLayoutHelper::mira_prove / mira_verify\r\n+src/basic_block/cq2.rs：CQ2BasicBlock 接到 CQLayoutHelper\r\n+src/basic_block/cqlin.rs：CQLinBasicBlock 自己的 Mira folding/error term 實作\r\n+src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 bb.mira_prove / bb.mira_verify\r\n+src/util/verifier.rs：verifier 端讀 proof / acc proof / encoded artifacts 後驗證\r\n+我也新增了 src/util/mira_trace.rs，用 ZKTORCH_MIRA_TRACE=mira_trace.log 開關 trace。現在 log 裡會看到每次 Mira 的：\r\n+acc_1_previous\r\n+acc_2_current_proof_or_child\r\n+acc_gamma\r\n+acc_gamma_sq\r\n+new_acc = acc_1 + gamma * acc_2\r\n+G1/G2/Fr/GT term 實際值\r\n+cross error terms\r\n+acc_errs = acc_1.errs + gamma * cross_errs + gamma^2 * acc_2.errs\r\n+Repeater 每一層 tree 的 leaf、parent、pair count、verify result\r\n \r\n-\r\n"
+                },
+                {
+                    "date": 1780556922094,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,16 +29,16 @@\n fold 成 parent accumulator\r\n ```\r\n \r\n # Mira 相關設計位置\r\n-src/util/fold.rs：Mira/accumulator 的共用抽象，包含 AccHolder、AccProofLayout、mira_prove、mira_verify\r\n-src/onnx.rs：決定哪些 BasicBlock 可以 fold，建立 foldable_bb_map\r\n-src/graph.rs：Graph prove/verify 時實際串起 accumulator、acc_prove、acc_verify、acc_decide\r\n-src/basic_block/cq.rs：CQ/CQ2 共用的 Mira 方程式，包含 CQLayoutHelper::mira_prove / mira_verify\r\n-src/basic_block/cq2.rs：CQ2BasicBlock 接到 CQLayoutHelper\r\n-src/basic_block/cqlin.rs：CQLinBasicBlock 自己的 Mira folding/error term 實作\r\n-src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 bb.mira_prove / bb.mira_verify\r\n-src/util/verifier.rs：verifier 端讀 proof / acc proof / encoded artifacts 後驗證\r\n+- src/util/fold.rs：Mira/accumulator 的共用抽象，包含 AccHolder、AccProofLayout、mira_prove、mira_verify\r\n+- src/onnx.rs：決定哪些 BasicBlock 可以 fold，建立 foldable_bb_map\r\n+- src/graph.rs：Graph prove/verify 時實際串起 accumulator、acc_prove、acc_verify、acc_decide\r\n+- src/basic_block/cq.rs：CQ/CQ2 共用的 Mira 方程式，包含 CQLayoutHelper::mira_prove / mira_verify\r\n+- src/basic_block/cq2.rs：CQ2BasicBlock 接到 CQLayoutHelper\r\n+- src/basic_block/cqlin.rs：CQLinBasicBlock 自己的 Mira folding/error term 實作\r\n+- src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 bb.mira_prove / bb.mira_verify\r\n+- src/util/verifier.rs：verifier 端讀 proof / acc proof / encoded artifacts 後驗證\r\n 我也新增了 src/util/mira_trace.rs，用 ZKTORCH_MIRA_TRACE=mira_trace.log 開關 trace。現在 log 裡會看到每次 Mira 的：\r\n acc_1_previous\r\n acc_2_current_proof_or_child\r\n acc_gamma\r\n"
+                },
+                {
+                    "date": 1780556937184,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -37,15 +37,16 @@\n - src/basic_block/cq2.rs：CQ2BasicBlock 接到 CQLayoutHelper\r\n - src/basic_block/cqlin.rs：CQLinBasicBlock 自己的 Mira folding/error term 實作\r\n - src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 bb.mira_prove / bb.mira_verify\r\n - src/util/verifier.rs：verifier 端讀 proof / acc proof / encoded artifacts 後驗證\r\n+\r\n 我也新增了 src/util/mira_trace.rs，用 ZKTORCH_MIRA_TRACE=mira_trace.log 開關 trace。現在 log 裡會看到每次 Mira 的：\r\n-acc_1_previous\r\n-acc_2_current_proof_or_child\r\n-acc_gamma\r\n-acc_gamma_sq\r\n-new_acc = acc_1 + gamma * acc_2\r\n-G1/G2/Fr/GT term 實際值\r\n-cross error terms\r\n-acc_errs = acc_1.errs + gamma * cross_errs + gamma^2 * acc_2.errs\r\n-Repeater 每一層 tree 的 leaf、parent、pair count、verify result\r\n+- acc_1_previous\r\n+- acc_2_current_proof_or_child\r\n+- acc_gamma\r\n+- acc_gamma_sq\r\n+- new_acc = acc_1 + gamma * acc_2\r\n+- G1/G2/Fr/GT term 實際值\r\n+- cross error terms\r\n+- acc_errs = acc_1.errs + gamma * cross_errs + gamma^2 * acc_2.errs\r\n+- Repeater 每一層 tree 的 leaf、parent、pair count、verify result\r\n \r\n"
+                },
+                {
+                    "date": 1780557013550,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,24 +29,24 @@\n fold 成 parent accumulator\r\n ```\r\n \r\n # Mira 相關設計位置\r\n-- src/util/fold.rs：Mira/accumulator 的共用抽象，包含 AccHolder、AccProofLayout、mira_prove、mira_verify\r\n-- src/onnx.rs：決定哪些 BasicBlock 可以 fold，建立 foldable_bb_map\r\n-- src/graph.rs：Graph prove/verify 時實際串起 accumulator、acc_prove、acc_verify、acc_decide\r\n-- src/basic_block/cq.rs：CQ/CQ2 共用的 Mira 方程式，包含 CQLayoutHelper::mira_prove / mira_verify\r\n-- src/basic_block/cq2.rs：CQ2BasicBlock 接到 CQLayoutHelper\r\n-- src/basic_block/cqlin.rs：CQLinBasicBlock 自己的 Mira folding/error term 實作\r\n-- src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 bb.mira_prove / bb.mira_verify\r\n+- src/util/fold.rs：Mira/accumulator 的共用抽象，包含 `AccHolder`、`AccProofLayout`、`mira_prove`、`mira_verify`\r\n+- src/onnx.rs：決定哪些 BasicBlock 可以 fold，建立 `foldable_bb_map`\r\n+- src/graph.rs：Graph prove/verify 時實際串起 accumulator、`acc_prove`、`acc_verify`、`acc_decide`\r\n+- src/basic_block/cq.rs：CQ/CQ2 共用的 Mira 方程式，包含 `CQLayoutHelper::mira_prove` / `mira_verify`\r\n+- src/basic_block/cq2.rs：CQ2BasicBlock 接到 `CQLayoutHelper`\r\n+- src/basic_block/cqlin.rs：`CQLinBasicBlock` 自己的 Mira folding/error term 實作\r\n+- src/basic_block/repeater.rs：Repeater 的 tree reduction，實際一層一層呼叫 `bb.mira_prove` / `bb.mira_verify`\r\n - src/util/verifier.rs：verifier 端讀 proof / acc proof / encoded artifacts 後驗證\r\n \r\n-我也新增了 src/util/mira_trace.rs，用 ZKTORCH_MIRA_TRACE=mira_trace.log 開關 trace。現在 log 裡會看到每次 Mira 的：\r\n-- acc_1_previous\r\n-- acc_2_current_proof_or_child\r\n-- acc_gamma\r\n-- acc_gamma_sq\r\n-- new_acc = acc_1 + gamma * acc_2\r\n+我也新增了 src/util/mira_trace.rs，用 `ZKTORCH_MIRA_TRACE=mira_trace.log` 開關 trace。現在 log 裡會看到每次 Mira 的：\r\n+- `acc_1_previous`\r\n+- `acc_2_current_proof_or_child`\r\n+- `acc_gamma`\r\n+- `acc_gamma_sq`\r\n+- `new_acc = acc_1 + gamma * acc_2`\r\n - G1/G2/Fr/GT term 實際值\r\n - cross error terms\r\n-- acc_errs = acc_1.errs + gamma * cross_errs + gamma^2 * acc_2.errs\r\n+- `acc_errs = acc_1.errs + gamma * cross_errs + gamma^2 * acc_2.errs`\r\n - Repeater 每一層 tree 的 leaf、parent、pair count、verify result\r\n \r\n"
+                }
+            ],
+            "date": 1780470731506,
+            "name": "Commit-0",
+            "content": "# Mira 目的\r\n"
+        }
+    ]
+}

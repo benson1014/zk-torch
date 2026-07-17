@@ -1,0 +1,27 @@
+task: fold_probe_big
+onnx:
+  model_path: model/fold_probe_big.onnx
+  input_path: model/fold_probe_big_input.json
+ptau:
+  ptau_path: challenge_0013
+  pow_len_log: 13
+  loaded_pow_len_log: 13
+sf:
+  scale_factor_log: 3
+  cq_range_log: 6
+  cq_range_lower_log: 5
+prover:
+  model_path: fold_probe_big_models
+  setup_path: fold_probe_big_setups
+  enc_model_path: fold_probe_big_modelsEnc
+  enc_input_path: fold_probe_big_inputsEnc
+  enc_output_path: fold_probe_big_outputsEnc
+  proof_path: fold_probe_big_proofs
+  acc_proof_path: fold_probe_big_acc_proofs
+  final_proof_path: fold_probe_big_final_proofs
+  enable_layer_setup: true
+verifier:
+  enc_model_path: fold_probe_big_modelsEnc
+  enc_input_path: fold_probe_big_inputsEnc
+  enc_output_path: fold_probe_big_outputsEnc
+  proof_path: fold_probe_big_proofs

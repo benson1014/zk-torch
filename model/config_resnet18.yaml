@@ -1,0 +1,27 @@
+task: resnet18
+onnx:
+  model_path: model/resnet18.onnx
+  input_path: model/resnet18_input.json
+ptau:
+  ptau_path: challenge_0023-006_
+  pow_len_log: 23
+  loaded_pow_len_log: 23
+sf:
+  scale_factor_log: 6
+  cq_range_log: 10
+  cq_range_lower_log: 9
+prover:
+  model_path: resnet18_models
+  setup_path: resnet18_setups
+  enc_model_path: resnet18_modelsEnc
+  enc_input_path: resnet18_inputsEnc
+  enc_output_path: resnet18_outputsEnc
+  proof_path: resnet18_proofs
+  acc_proof_path: resnet18_acc_proofs
+  final_proof_path: resnet18_final_proofs
+  enable_layer_setup: true
+verifier:
+  enc_model_path: resnet18_modelsEnc
+  enc_input_path: resnet18_inputsEnc
+  enc_output_path: resnet18_outputsEnc
+  proof_path: resnet18_proofs

@@ -1,0 +1,74 @@
+# Rust build output
+target/
+target-*/
+
+# Python cache / environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.history/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+log/
+logs/
+
+# zk-torch generated folders
+inputsEnc/
+modelsEnc/
+outputsEnc/
+proofs/
+setups/
+models/
+acc_proofs/
+final_proofs/
+
+# Dataset/model-prefixed generated folders
+*_inputsEnc/
+*_modelsEnc/
+*_outputsEnc/
+*_proofs/
+*_setups/
+*_models/
+*_acc_proofs/
+*_final_proofs/
+
+# Known ResNet18 outputs
+resnet18_inputsEnc
+resnet18_models
+resnet18_modelsEnc
+resnet18_outputsEnc
+resnet18_proofs
+resnet18_setups
+resnet18_acc_proofs
+resnet18_final_proofs
+
+# Layer/setup/witness artifacts
+layer_setup/
+shared_witness/
+shared-witness/
+outputs/
+output/
+artifacts/
+
+# Generated challenge files
+challenge
+challenge_*
+challenges/
+
+# Large cryptographic artifacts
+*.ptau
+*.proof
+*.setup
+
+# Temporary files
+*.tmp
+*.temp

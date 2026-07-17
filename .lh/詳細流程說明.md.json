@@ -1,0 +1,58 @@
+{
+    "sourceFile": "詳細流程說明.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 10,
+            "patches": [
+                {
+                    "date": 1780382100625,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1780382205693,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,2 +1,3 @@\n 這邊主要針對 ``inspect_flow.log`` 的內容做詳細說明\r\n \r\n+主要流程：  \r\n"
+                },
+                {
+                    "date": 1780382210889,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,3 +1,4 @@\n 這邊主要針對 ``inspect_flow.log`` 的內容做詳細說明\r\n \r\n 主要流程：  \r\n+ONNX 模型 → 量化 → BasicBlock graph → setup/model artifacts → witness → commitments → proofs → accumulation → verifier\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1780382219755,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,6 @@\n 這邊主要針對 ``inspect_flow.log`` 的內容做詳細說明\r\n \r\n 主要流程：  \r\n-ONNX 模型 → 量化 → BasicBlock graph → setup/model artifacts → witness → commitments → proofs → accumulation → verifier\n\\ No newline at end of file\n+ONNX 模型 → 量化 → BasicBlock graph → setup/model artifacts → witness → commitments → proofs → accumulation → verifier\r\n+\r\n+\r\n"
+                },
+                {
+                    "date": 1780382250591,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n 這邊主要針對 ``inspect_flow.log`` 的內容做詳細說明\r\n \r\n 主要流程：  \r\n-ONNX 模型 → 量化 → BasicBlock graph → setup/model artifacts → witness → commitments → proofs → accumulation → verifier\r\n+ONNX model / input → 量化 → BasicBlock lowering → compile artifacts → witness execution → DataEnc commitments → per-node proofs → accumulator/final proofs → verifier checks\r\n \r\n \r\n"
+                },
+                {
+                    "date": 1780383360189,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,4 +3,8 @@\n 主要流程：  \r\n ONNX model / input → 量化 → BasicBlock lowering → compile artifacts → witness execution → DataEnc commitments → per-node proofs → accumulator/final proofs → verifier checks\r\n \r\n \r\n+\r\n+\r\n+\r\n+# 注意\r\n"
+                },
+                {
+                    "date": 1780383551889,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,4 +7,10 @@\n \r\n \r\n \r\n # 注意\r\n+| 路徑           | 裡面比較像是什麼                                                     | 誰用       | 有沒有揭露資料                 |\r\n+| ------------ | ------------------------------------------------------------ | -------- | ----------------------- |\r\n+| `models`     | encoded 後的 model weights / model tensors，也就是 prover 用的「明文資料」 | prover   | 會揭露模型權重，不給 verifier     |\r\n+| `modelsEnc`  | 對 model data 做出的 commitments                                 | verifier | 不揭露模型，只綁定某個模型           |\r\n+| `inputsEnc`  | 對 input tensor 做出的 commitments                               | verifier | 不揭露 input，只綁定某個 input   |\r\n+| `outputsEnc` | 對 output tensor 做出的 commitments                              | verifier | 不揭露 output，只綁定某個 output |\r\n"
+                },
+                {
+                    "date": 1780383560086,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,8 +7,9 @@\n \r\n \r\n \r\n # 注意\r\n+\r\n | 路徑           | 裡面比較像是什麼                                                     | 誰用       | 有沒有揭露資料                 |\r\n | ------------ | ------------------------------------------------------------ | -------- | ----------------------- |\r\n | `models`     | encoded 後的 model weights / model tensors，也就是 prover 用的「明文資料」 | prover   | 會揭露模型權重，不給 verifier     |\r\n | `modelsEnc`  | 對 model data 做出的 commitments                                 | verifier | 不揭露模型，只綁定某個模型           |\r\n"
+                },
+                {
+                    "date": 1780383578151,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,8 +7,9 @@\n \r\n \r\n \r\n # 注意\r\n+````、````、````、````\r\n \r\n | 路徑           | 裡面比較像是什麼                                                     | 誰用       | 有沒有揭露資料                 |\r\n | ------------ | ------------------------------------------------------------ | -------- | ----------------------- |\r\n | `models`     | encoded 後的 model weights / model tensors，也就是 prover 用的「明文資料」 | prover   | 會揭露模型權重，不給 verifier     |\r\n"
+                },
+                {
+                    "date": 1780383585747,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,9 +7,9 @@\n \r\n \r\n \r\n # 注意\r\n-``models``、````、````、````\r\n+``models``、``modelsEnc``、````、````\r\n \r\n | 路徑           | 裡面比較像是什麼                                                     | 誰用       | 有沒有揭露資料                 |\r\n | ------------ | ------------------------------------------------------------ | -------- | ----------------------- |\r\n | `models`     | encoded 後的 model weights / model tensors，也就是 prover 用的「明文資料」 | prover   | 會揭露模型權重，不給 verifier     |\r\n"
+                },
+                {
+                    "date": 1780383690980,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -20,4 +20,5 @@\n **詳細版**\r\n \r\n \r\n \r\n+\r\n"
+                }
+            ],
+            "date": 1780382100625,
+            "name": "Commit-0",
+            "content": "這邊主要針對 ``inspect_flow.log`` 的內容做詳細說明\r\n\r\n"
+        }
+    ]
+}

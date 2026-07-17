@@ -1,0 +1,27 @@
+task: big_mlp
+onnx:
+  model_path: big_mlp.onnx
+  input_path: big_mlp_input.json
+ptau:
+  ptau_path: challenge
+  pow_len_log: 7
+  loaded_pow_len_log: 7
+sf:
+  scale_factor_log: 3
+  cq_range_log: 6
+  cq_range_lower_log: 5
+prover:
+  model_path: big_mlp_models
+  setup_path: big_mlp_setups
+  enc_model_path: big_mlp_modelsEnc
+  enc_input_path: big_mlp_inputsEnc
+  enc_output_path: big_mlp_outputsEnc
+  proof_path: big_mlp_proofs
+  acc_proof_path: big_mlp_acc_proofs
+  final_proof_path: big_mlp_final_proofs
+  enable_layer_setup: true
+verifier:
+  enc_model_path: big_mlp_modelsEnc
+  enc_input_path: big_mlp_inputsEnc
+  enc_output_path: big_mlp_outputsEnc
+  proof_path: big_mlp_proofs

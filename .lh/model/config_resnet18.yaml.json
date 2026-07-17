@@ -1,0 +1,18 @@
+{
+    "sourceFile": "model/config_resnet18.yaml",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1784016930286,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1784016930285,
+            "name": "Commit-0",
+            "content": "task: resnet18\r\nonnx:\r\n  model_path: model/resnet18.onnx\r\n  input_path: model/resnet18_input.json\r\nptau:\r\n  ptau_path: challenge_0023-006_\r\n  pow_len_log: 23\r\n  loaded_pow_len_log: 23\r\nsf:\r\n  scale_factor_log: 6\r\n  cq_range_log: 10\r\n  cq_range_lower_log: 9\r\nprover:\r\n  model_path: resnet18_models\r\n  setup_path: resnet18_setups\r\n  enc_model_path: resnet18_modelsEnc\r\n  enc_input_path: resnet18_inputsEnc\r\n  enc_output_path: resnet18_outputsEnc\r\n  proof_path: resnet18_proofs\r\n  acc_proof_path: resnet18_acc_proofs\r\n  final_proof_path: resnet18_final_proofs\r\n  enable_layer_setup: true\r\nverifier:\r\n  enc_model_path: resnet18_modelsEnc\r\n  enc_input_path: resnet18_inputsEnc\r\n  enc_output_path: resnet18_outputsEnc\r\n  proof_path: resnet18_proofs\r\n"
+        }
+    ]
+}
